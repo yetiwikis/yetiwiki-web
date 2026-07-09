@@ -1,0 +1,133 @@
+User-Agent: *
+Disallow: /w/Bucket:
+Disallow: /w/Bucket%3A
+Disallow: /w/bucket:
+Disallow: /*?title=Bucket:
+Disallow: /*?title=Bucket%3A
+Disallow: /*?*&title=Bucket:
+Disallow: /*?*&title=Bucket%3A
+Disallow: /w/Special:
+Disallow: /w/Special%3A
+Disallow: /w/special:
+Disallow: /*?title=Special:
+Disallow: /*?title=Special%3A
+Disallow: /*?*&title=Special:
+Disallow: /*?*&title=Special%3A
+Disallow: /api.php
+Disallow: /cdn-cgi/
+Disallow: /cors/
+Disallow: /geoip$
+Disallow: /rest_v1/
+Disallow: /rest.php/
+Disallow: /tags/
+Disallow: /*?action=
+Disallow: /*?*&action=
+Disallow: /*?feed=
+Disallow: /*?*&feed=
+Disallow: /*?from=
+Disallow: /*?*&from=
+Disallow: /*?mobileaction=
+Disallow: /*?*&mobileaction=
+Disallow: /*?oldid=
+Disallow: /*?*&oldid=
+Disallow: /*?printable=
+Disallow: /*?*&printable=
+Disallow: /*?redirect=
+Disallow: /*?*&redirect=
+Disallow: /*?uselang=
+Disallow: /*?*&uselang=
+Disallow: /*?useskin=
+Disallow: /*?*&useskin=
+Disallow: /*?variant=
+Disallow: /*?*&variant=
+Disallow: /*?veaction=
+Disallow: /*?*&veaction=
+Disallow: /*?filefrom=
+Disallow: /*?*&filefrom=
+Disallow: /*?fileuntil=
+Disallow: /*?*&fileuntil=
+Disallow: /*?navbox=
+Disallow: /*?*&navbox=
+Disallow: /*?pageuntil=
+Disallow: /*?*&pageuntil=
+Disallow: /*?pagefrom=
+Disallow: /*?*&pagefrom=
+Disallow: /*?diff=
+Disallow: /*?*&diff=
+Disallow: /*?curid=
+Disallow: /*?*&curid=
+Disallow: /*?search=
+Disallow: /*?*&search=
+Disallow: /*?section=
+Disallow: /*?*&section=
+Disallow: /*?limit=
+Disallow: /*?*&limit=
+
+# SEO bot
+User-agent: AhrefsBot
+Disallow: /
+
+# SEO bot
+User-agent: DotBot
+Disallow: /
+
+# Unknown
+User-agent: Mauibot
+Disallow: /
+
+# SEO bot
+User-agent: MJ12bot
+Disallow: /
+
+# Huawei's web crawler
+User-agent: PetalBot
+Disallow: /
+
+# SEO bot
+User-agent: SemrushBot
+Disallow: /
+
+# SEO bot
+User-agent: DataForSeoBot
+Disallow: /
+
+# SEO bot
+User-agent: Neevabot
+Disallow: /
+
+# SEO bot
+User-agent: MegaIndex
+Disallow: /
+
+# SEO bot
+User-agent: Seekport
+Disallow: /
+
+# SEO bot
+User-agent: Barkrowler
+Disallow: /
+
+# AI
+User-agent: GPTBot
+Disallow: /
+
+# AI
+User-agent: CCBot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: SenutoBot
+Disallow: /
+
+# Ads
+User-Agent: Verity/1.1 (https://gumgum.com/verity; verity-support@gumgum.com)
+Allow: /
+
+# Ads
+User-agent: AmazonAdBot
+Allow: /
