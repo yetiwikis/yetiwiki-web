@@ -1,31 +1,8 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import TallyEmbed from '../components/TallyEmbed.astro';
 ---
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <title>Yeti Wikis</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-  <link href="/bulma.min.css" rel="stylesheet" type="text/css" />
-  <link href="/base.css" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Bungee:400" rel="stylesheet">
-  <meta name="subject" content="Wiki hosting for games, media and entertainment">
-  <meta name="description"
-    content="Yeti Wikis is an independent wiki platform for games, media and entertainment, built for our contributors and communities.">
-  <meta name="classification" content="">
-  <meta name="author" content="Yeti Wikis">
-  <meta name="robots" content="index, follow">
-  <meta name="keywords"
-    content="wiki, wiki hosting, yeti wikis, maplestory, maplestory wiki, maplestoryidle, maplestoryidle wiki">
-  <meta name="language" content="English">
-  <meta name="distribution" content="Global">
-</head>
-
-<body>
+<Layout title="Yeti Wikis" showNavbar={false}>
   <div id="content">
     <section class="section is-medium">
       <div class="container is-max-desktop main">
@@ -76,45 +53,25 @@
               </div>
             </div>
           </a>
-          <a onClick="document.querySelector('.modal').classList.add('is-active')" style="color: #FFF">
-            <div class="card">
-              <span>Request a wiki</span>
-            </div>
-          </a>
+          <button type="button" class="card" onClick="document.querySelector('.modal').classList.add('is-active')">
+            <span>Request a wiki</span>
+          </button>
         </div>
       </div>
     </section>
   </div>
 
-  <footer class="footer">
-    <div class="content has-text-centered is-size-7">
-      <p>
-        <a href="/privacy">Privacy</a> &middot;
-        <a href="/terms">Terms</a> &middot;
-        <a href="/contact">Contact</a> &middot;
-        <a href="/copyright">Copyright</a> &middot;
-        <a href="https://status.yeti.wiki">Status</a>
-      </p>
-      <p class="is-size-7">
-        &copy; 2025 Yeti Wikis
-      </p>
-    </div>
-  </footer>
   <div class="modal">
     <div class="modal-background"></div>
     <div class="modal-card">
-      <button class="modal-close is-large" onClick="document.querySelector('.modal').classList.remove('is-active')"
+      <button type="button" class="modal-close is-large" onClick="document.querySelector('.modal').classList.remove('is-active')"
         aria-label="close"></button>
       <div class="modal-card-body">
         <progress class="progress is-small is-primary" max="100">Loading</progress>
         <div class="container is-max-widescreen">
-          <iframe data-tally-src="https://tally.so/embed/wbLgD6?alignLeft=1&dynamicHeight=1" loading="lazy" width="100%"
-            height="589" frameborder="0" marginheight="0" marginwidth="0" title="Contact us"></iframe>
-          <script>var d = document, w = "https://tally.so/widgets/embed.js", v = function () { "undefined" != typeof Tally ? Tally.loadEmbeds() : d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function (e) { e.src = e.dataset.tallySrc })) }; if ("undefined" != typeof Tally) v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement("script"); s.src = w, s.onload = v, s.onerror = v, d.body.appendChild(s); }</script>
+          <TallyEmbed src="https://tally.so/embed/wbLgD6?alignLeft=1&dynamicHeight=1" title="Contact us" height={589} />
         </div>
       </div>
     </div>
   </div>
-</body>
-
-</html>
+</Layout>

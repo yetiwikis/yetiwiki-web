@@ -1,38 +1,13 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
 ---
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <title>Terms of Service - Yeti Wikis</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-  <link href="/bulma.min.css" rel="stylesheet" type="text/css" />
-  <link href="/base.css" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Bungee:400" rel="stylesheet">
-</head>
-
-<body>
-  <nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="container is-max-desktop">
-      <div class="navbar-brand">
-        <a class="navbar-item" href="/">
-          <img src="/icons/icon-medium.png" alt="Yeti Wikis" width="28" height="28" />
-          <strong>&nbsp;Yeti Wikis</strong>
-        </a>
-      </div>
-    </div>
-  </nav>
-
+<Layout title="Terms of Service - Yeti Wikis" description="Terms of Service for Yeti Wikis and its services.">
   <div id="content">
     <section class="section">
       <div class="container is-max-desktop">
         <h1 class="title is-2">Terms of Service</h1>
         <div class="content">
-          <p>Yeti Wikis operate a number of websites and services (collectively known as the Services”). By accessing or using the Sites, you indicate that you have read and agree to these Terms of Use (the “Agreement”). We may change, modify, delete, or add parts of this Agreement at any time without notification.</p>
+          <p>Yeti Wikis operate a number of websites and services (collectively known as the “Services”). By accessing or using the Sites, you indicate that you have read and agree to these Terms of Use (the “Agreement”). We may change, modify, delete, or add parts of this Agreement at any time without notification.</p>
           <p>Please read the Agreement carefully before accessing or using our Services. By accessing or using any part of our services, you agree to become bound by the terms and conditions of this Agreement. If you do not agree to all the terms and conditions of this Agreement, then you may not access or use any of our services. We may change, modify, delete, or add parts of this Agreement at any time without notification. By agreeing to these Terms, you confirm that you are of a legal age, or have parental/legal guardian consent, to enter a binding contract with the Company, and comply with the terms in this Agreement.</p>
 
           <h2>Usage</h2>
@@ -45,7 +20,7 @@
           <p>Our Services are used by many people around the world, and many consist of collaborative efforts to curate information. While your participation on any of our Services is welcome, we encourage you to be civil and act in good faith. Any contributions made to our Services should be done to improve our Services, rather than hinder or damage it. We do not endorse any illegal activities, and you should not engage in these activities on any of our Services.</p>
           <p>We also do not allow certain activities on any of our Services, including but not limited to:</p>
           <ul>
-            <li>Fradulent activity
+            <li>Fraudulent activity
               <ul>
                 <li>Engaging in any form of fraud</li>
                 <li>Posting any information that is an attempt to defame, or constitutes libel</li>
@@ -107,18 +82,4 @@
     </section>
   </div>
 
-  <footer class="footer">
-    <div class="content has-text-centered is-size-7">
-      <p>
-        <a href="/privacy">Privacy</a> &middot;
-        <a href="/terms">Terms</a> &middot;
-        <a href="/contact">Contact</a> &middot;
-        <a href="/copyright">Copyright</a>
-      </p>
-      <p class="is-size-7">
-        &copy; 2025 Yeti Wikis
-      </p>
-    </div>
-  </footer>
-</body>
-</html>
+</Layout>

@@ -1,32 +1,7 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
 ---
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <title>Copyright - Yeti Wikis</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
-  <link href="/bulma.min.css" rel="stylesheet" type="text/css" />
-  <link href="/base.css" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Bungee:400" rel="stylesheet">
-</head>
-
-<body>
-  <nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="container is-max-desktop">
-      <div class="navbar-brand">
-        <a class="navbar-item" href="/">
-          <img src="/icons/icon-medium.png" alt="Yeti Wikis" width="28" height="28" />
-          <strong>&nbsp;Yeti Wikis</strong>
-        </a>
-      </div>
-    </div>
-  </nav>
-
+<Layout title="Copyright - Yeti Wikis" description="Licensing and copyright information for Yeti Wikis.">
   <div id="content">
     <section class="section">
       <div class="container is-max-desktop">
@@ -74,21 +49,4 @@
       </div>
     </section>
   </div>
-
-  <footer class="footer">
-    <div class="content has-text-centered is-size-7">
-      <p>
-        <a href="/privacy">Privacy</a> &middot;
-        <a href="/terms">Terms</a> &middot;
-        <a href="/contact">Contact</a> &middot;
-        <a href="/copyright">Copyright</a> &middot;
-        <a href="https://status.yeti.wiki">Status</a>
-      </p>
-      <p class="is-size-7">
-        &copy; 2025 Yeti Wikis
-      </p>
-    </div>
-  </footer>
-</body>
-
-</html>
+</Layout>
