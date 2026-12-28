@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const published = post.data.published.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={`${post.data.title} — Yeti Wikis`}>
+  <main id="content" class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <article class="column is-four-fifths-desktop is-full-tablet blog-post">
+          <nav class="breadcrumb" aria-label="breadcrumbs">
+            <ul>
+              <li><a href="/posts/">Yeti Blog</a></li>
+              <li class="is-active"><a href={`/posts/${post.id}`} aria-current="page">{post.data.title}</a></li>
+            </ul>
+          </nav>
+
+          <header class="blog-header">
+            <h1 class="title is-2">{post.data.title}</h1>
+            <p class="blog-meta">
+              By <strong>{post.data.author}</strong>
+              <span aria-hidden="true">&middot;</span>
+              <time datetime={post.data.published.toISOString()}>{published}</time>
+            </p>
+          </header>
+
+          <div class="content blog-content">
+            <Content />
+          </div>
+
+          <footer class="blog-footer">
+            <a href="/posts/">&larr; Back to Yeti Blog</a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+</Layout>

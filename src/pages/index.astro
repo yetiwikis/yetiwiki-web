@@ -1,64 +1,73 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import TallyEmbed from '../components/TallyEmbed.astro';
+
+const wikis = (await getCollection('wikis'))
+  .filter((wiki) => !wiki.data.hidden)
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
+  .slice(0, 3);
 ---
-<Layout title="Yeti Wikis" showNavbar={false}>
+<Layout title="Yeti Wikis">
   <div id="content">
-    <section class="section is-medium">
+    <section class="section">
       <div class="container is-max-desktop main">
         <div class="columns">
           <div class="column is-four-fifths is-two-thirds-tablet">
             <h1 class="title is-1 is-spaced">Make your dream wiki.</h1>
-            <p class="subtitle is-5">Yeti Wikis is an independent wiki platform for games, media and entertainment,
-              built for our contributors and communities.</p>
+            <p class="subtitle is-5">Yeti Wikis is a simple, independent wiki platform for games, media and entertainment,
+              built for communities.</p>
           </div>
           <div class="column is-one-third-tablet">
             <img src="/icons/icon-medium.png" alt="Yeti Wikis logo" class="yeti" />
           </div>
         </div>
         <div class="wikis">
-          <a href="https://maplestorywiki.net/">
-            <div class="card"
-              style="background-image: url(/maplestorywiki.png);background-position: center center;background-size: cover;">
-              <div class="card-image">
+          {wikis.map((wiki) => (
+            <a href={wiki.data.url}>
+              <div class="card" style={`background: ${wiki.data.background};`}>
+                <div class="card-image">
+                  {wiki.data.logo && (
+                    <figure class="image is-1by1">
+                      <img src={wiki.data.logo} alt={wiki.data.title} />
+                    </figure>
+                  )}
+                </div>
               </div>
-            </div>
-          </a>
-          <a href="https://idle.maplestorywiki.net/">
-            <div class="card"
-              style="background: linear-gradient(to right top, rgba(255, 234, 150, 1) 0%, rgba(233, 242, 120, 1) 100%)">
-              <div class="card-image">
-                <figure class="image is-1by1">
-                  <img src="https://media.maplestorywiki.net/logos/maplestoryidle/1x.png"
-                    alt="MapleStory Idle RPG Wiki" />
-                </figure>
-              </div>
-            </div>
-          </a>
-          <a href="https://bonniebear.yeti.wiki/">
-            <div class="card" style="background: linear-gradient(to right top, rgb(10, 62, 33) 0%, #084f31 100%);">
-              <div class="card-image">
-                <figure class="image is-1by1">
-                  <img src="https://media.yeti.wiki/logos/bonniebear/1x.png" alt="Bonnie Bear Saves Frogtime Wiki" />
-                </figure>
-              </div>
-            </div>
-          </a>
-          <a href="https://ultrapool.wiki/">
-            <div class="card" style="background: linear-gradient(to right top, #27A066 0%, #0C6C18 100%);">
-              <div class="card-image">
-                <figure class="image is-1by1">
-                  <img src="https://media.yeti.wiki/logos/ultrapool/1x.png" alt="Ultrapool Wiki" />
-                </figure>
-              </div>
-            </div>
-          </a>
+            </a>
+          ))}
           <button type="button" class="card" onClick="document.querySelector('.modal').classList.add('is-active')">
             <span>Request a wiki</span>
           </button>
         </div>
       </div>
     </section>
+
+    {posts.length > 0 && (
+      <section class="section pt-0">
+        <div class="container is-max-desktop">
+          <h2 class="title is-4">Latest blog posts</h2>
+          <div class="home-posts">
+            {posts.map((post) => (
+              <article class="home-post">
+                <a href={`/posts/${post.id}`}>{post.data.title}</a>
+                <time datetime={post.data.published.toISOString()}>
+                  {post.data.published.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </time>
+                <a href={`/posts/${post.id}`}>Read post &rarr;</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </div>
 
   <div class="modal">

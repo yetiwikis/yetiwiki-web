@@ -1,0 +1,95 @@
+---
+title: Reducing bot traffic on Yeti Wikis
+author: Winter
+published: 2026-12-28T19:11:00.000Z
+keywords:
+  - bots
+  - cloudflare
+  - mediawiki
+  - caching
+  - crawlers
+---
+With a medium sized wiki, it’s been a tough but fun journey to keep our wiki alive against the growing number of bots that scrape and read wiki content. As the climate has changed, we’ve found that the method of blocking bad bots has changed from IP blocks to using a greater range of tools to keep things running smoothly.
+
+We thought it’d be helpful to give a list of things we’ve implemented to keep bot traffic manageable, and blocking bad and malicious traffic. This sort of traffic includes unwanted, high-volume traffic, like scrapers. It’s helpful to think of blocking bad traffic as blocking actions from various layers, and reducing how much traffic goes to each layer of the onion. By the time traffic reaches your server, you expect the users are good users.
+
+![An onion diagram with Database -> MediaWiki -> Edge going outwards.](/images/posts/less-bot-traffic/onion.png)
+
+*Managing bots involves every layer of the MediaWiki onion*
+
+## Don’t block the good bots
+
+**Our primary goal isn’t to block all bots though!** Really, the aim of blocking bots is to **reduce the amount of malicious traffic hitting our servers**. We’ve been pretty impressed that MediaWiki can run comfortably with just one small cheap server, even with 500k+ pageviews a month, but bot traffic can slow or take down the site without some management.
+
+With bot traffic, it’s been useful to find out why people scrape the wiki. Most people aren’t familiar and are just using AI to find information or write scripts to get data. In many cases, we’ve found that people want to build tools of their own - calculators, guides, resources, and the wiki is a good source of data that doesn’t exist elsewhere. In the age of generative AI, unstructured text content has been useful too and people want to search this content.
+
+In many cases we’ve messaged or have been approached by people who want data, and it’s been simple to generate an XML dump of the wiki using [dumpBackup.php](https://www.mediawiki.org/wiki/Manual:DumpBackup.php). Our stance has been to let people access this dump easily - because the articles are public anyway, and the script runs quickly for decently sized wikis and is usually more than enough for their usage. We’ve even received a donation when their rogue AI started scraping our website.
+
+We also published a “API best practices” page, [https://maplestorywiki.net/w/MapleStory_Wiki:API_Policy](https://maplestorywiki.net/w/MapleStory_Wiki:API_Policy), which helps editors who want to use our API in a responsible way (and AI who just look for these articles).
+
+## Setting up MediaWiki with CrawlerProtection
+
+Protecting a wiki goes from malicious traffic starts from the source, and it’s good to start by configuring MediaWiki. There’s normal setup, like [configuring caches in MediaWiki](https://www.mediawiki.org/wiki/Manual:Cache) (to reduce traffic to your database) and enabling extensions like [ConfirmEdit](https://www.mediawiki.org/wiki/Extension:ConfirmEdit) (to reduce unwanted spam traffic/account creation).
+
+One relatively new extension is [CrawlerProtection](https://www.mediawiki.org/wiki/Extension:CrawlerProtection), which disables certain pages from loading for anonymous users, such as history, diff and WhatLinksHere pages. We configured this extension by keeping the defaults, disallowing the `info` action, but allowing `history` . **The default of disallowing `history` is at odds with CC-BY-SA**, where page history is how attribution is usually provided.
+
+![Graph showing 27.22% of all requests returning 403 forbidden](/images/posts/less-bot-traffic/403-forbidden.png)
+
+*Nearly 30% of origin traffic hit CrawlerProtection*
+
+Disallowing access to these pages reduced the database load of reading typically uncached content - and this content is also rarely useful to both bots and users. We’ve found that a lot of this traffic is hard for Cloudflare filters to detect, as they are **residential IPs sending a single page request with expected browser defaults**. There is a large enough pool of residential IPs that it’s impossible to block them without unintentionally blocking good users.
+
+What’s better than blocking at the MediaWiki layer? One thing we have yet to do is migrate some of CrawlerProtection functionality into Cloudflare Workers. This would mean traffic doesn’t even reach origin servers, keeping things even more stable. This is especially the case since a lot of CrawlerProtection is checking URL path and params.
+
+Some other things we were lucky with at the server layer, was we are running with AWS’s t3/t4g instances for both MediaWiki and database layers, which are burstable and this helps with surges in traffic. Enabling healthchecks also helps the wiki recover from issues (we just use Wikimedia’s [health-check.php](https://github.com/wikimedia/operations-mediawiki-config/blob/master/w/health-check.php) to check PHP is running).
+
+## Edge caching
+
+We use Cloudflare, and the free tier of Cloudflare’s cache is more than enough to cut down a lot of traffic into MediaWiki. In order to rely on Cloudflare, it’s good practice to purge caches whenever a page changes - extensions like [CloudflarePurge](https://www.mediawiki.org/wiki/Extension:CloudflarePurge) do this out of the box.
+
+Cache configuration probably deserves its own blog post, but here’s the cache rules we’ve set:
+
+- **Caching our media** - we use R2 for our media storage, which makes things a lot easier here. This also includes our favicon, which is set up to serve from as the static file.
+- **Disabling the cache of File: pages** - Cloudflare blanket caches any pages ending in common static file extensions like `.png` which causes problems where File: pages can be incorrectly cached for logged in users.
+- **Caching `load.php`, `resources/*` , `extensions/*`, `skins/*`** - we customized the cache duration of these pages to be a bit longer than MediaWiki defaults. These URL paths also bypass the Cloudflare Worker using Worker Routes to save a bit of money.
+
+Our cache is implemented in Cloudflare Workers, using `cache.put` / `cache.match` , but the default cache is also good. The only reason for this is for dark mode and mobile detection, but there’s more modern solutions for these that we have yet to implement. Our future plans for this is to rely on Workers Cache and the normal Cloudflare cache product.
+
+The result of caching is decent considering we also don’t use Cache Reserve, which caches content with R2 to improve the cache hit ratio. We honestly have a fair bit of work here left, and 40% is a pretty bad number for content that rarely changes.
+
+![A graph over time, showing a cache hit rate of 40.27%](/images/posts/less-bot-traffic/cache-hit-rate.png)
+
+*Our cache hit rate, as determined by Cloudflare.*
+
+## Blocking bad bots in Cloudflare
+
+Quickfire list of things we’ve configured:
+
+- **Bot fight mode** - this seems to rarely trigger for normal users
+- Sending a managed challenge to anonymous users **visiting typically scraped pages**, including RecentChanges, RecentChangesLinked, Diff, Special and File pages (though a lot of these are covered by CrawlerProtection)
+- **Sending managed challenges to uncommon countries**. For MapleStory Wiki, this is dependent on whether the country has game servers in that country or not! For instance, we don’t block China because the game is popular there.
+- **Blocking spammy user agents and HeadlessChrome**
+- And as a last resort, sending **managed challenges to specific IP ranges**. These are hand-picked, and the challenge solve rate rate is 0.66%
+- We also have a **rate limit of 20 `/w/` pages every 10 seconds** for spiky bot traffic.
+
+We didn’t turn everything on at once though. It’s been progressively changed based on how many people it’s hit, aiming for the least impact to real users - for example, we shouldn’t show managed challenges on content pages, unless we’re being hit hard.
+
+## Crawlers and AI are good, for now
+
+We’ve been pretty lenient to web crawlers. We [copied our robots.txt from Runescape Wiki](https://runescape.wiki/robots.txt), which covers most things we don’t need to be crawled. But we’ve allowed most popular AI agents like Claude and ChatGPT - this is because they are essentially becoming ways that encourage traffic to the wiki. More often people ask questions and click through to find details.
+
+![](/images/posts/less-bot-traffic/chatgpt.png)
+
+*ChatGPT likes to reference wikis, and link to them*
+
+This is obviously something that is contentious, but for now it's been an alright source of traffic for the wiki. The opposite, to turn off AI references to the wiki, feels more detrimental as many people are asking AI for resources, and wikis are where trustworthy data sits. We have been keeping an eye out on our Google Search Console though, with 10% of clicks are coming from Generative AI, but have less than a third of click-throughs compared to Search.
+
+![](/images/posts/less-bot-traffic/gen-ai-search-console.png)
+
+*A growing number of impressions come from AI (note, MapleStory is seasonal and usually peaks in November).*
+
+## What didn’t work?
+
+**I’m under attack mode** - this mode is too restrictive and sends managed challenges to every user. While it’s helpful when you’re really under attack, we’ve only turned it on for an hour at a time just to alleviate resource usage on the server.
+
+**Blanket banning ASNs** - we do ban some ASNs but most of the time they were residential IP addresses that affected too many normal users. For instance, a lot of them were mobile network providers in the US, and it’s too frustrating for users to wait for a page to load.

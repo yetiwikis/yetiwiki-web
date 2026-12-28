@@ -1,4 +1,5 @@
 ---
+const isBlog = Astro.url.pathname.startsWith('/posts');
 ---
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
@@ -8,6 +9,11 @@
         <img src="/icons/icon-medium.png" alt="Yeti Wikis" width="28" height="28" />
         <strong>&nbsp;Yeti Wikis</strong>
       </a>
+    </div>
+    <div class="navbar-menu is-active">
+      <div class="navbar-end">
+        <a class="navbar-item" href="/posts/" aria-current={isBlog ? 'page' : undefined}>Blog</a>
+      </div>
     </div>
   </div>
 </nav>
