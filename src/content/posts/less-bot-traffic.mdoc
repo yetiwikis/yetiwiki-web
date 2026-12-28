@@ -41,7 +41,7 @@ Disallowing access to these pages reduced the database load of reading typically
 
 What’s better than blocking at the MediaWiki layer? One thing we have yet to do is migrate some of CrawlerProtection functionality into Cloudflare Workers. This would mean traffic doesn’t even reach origin servers, keeping things even more stable. This is especially the case since a lot of CrawlerProtection is checking URL path and params.
 
-Some other things we were lucky with at the server layer, was we are running with AWS’s t3/t4g instances for both MediaWiki and database layers, which are burstable and this helps with surges in traffic. Enabling healthchecks also helps the wiki recover from issues (we just use Wikimedia’s [health-check.php](https://github.com/wikimedia/operations-mediawiki-config/blob/master/w/health-check.php) to check PHP is running).
+Some other things we were lucky with at the server layer, was we are running with AWS’s t3/t4g instances for both MediaWiki and database layers, which are burstable and this helps with surges in traffic. Enabling healthchecks also helps the wiki detect and recover when the server is overwhelmed (we just use Wikimedia’s [health-check.php](https://github.com/wikimedia/operations-mediawiki-config/blob/master/w/health-check.php) to check PHP is running).
 
 ## Edge caching
 
