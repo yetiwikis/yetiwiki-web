@@ -31,7 +31,7 @@ We also published a “API best practices” page, [https://maplestorywiki.net/w
 
 ## Setting up MediaWiki with CrawlerProtection
 
-Protecting a wiki goes from malicious traffic starts from the source, and it’s good to start by configuring MediaWiki. There’s normal setup, like [configuring caches in MediaWiki](https://www.mediawiki.org/wiki/Manual:Cache) (to reduce traffic to your database) and enabling extensions like [ConfirmEdit](https://www.mediawiki.org/wiki/Extension:ConfirmEdit) (to reduce unwanted spam traffic/account creation).
+Protecting a wiki from malicious traffic starts from the source, and it’s good to start by configuring MediaWiki. There’s normal setup, like [configuring caches in MediaWiki](https://www.mediawiki.org/wiki/Manual:Cache) (to reduce traffic to your database) and enabling extensions like [ConfirmEdit](https://www.mediawiki.org/wiki/Extension:ConfirmEdit) (to reduce unwanted spam traffic/account creation).
 
 One relatively new extension is [CrawlerProtection](https://www.mediawiki.org/wiki/Extension:CrawlerProtection), which disables certain pages from loading for anonymous users, such as history, diff and WhatLinksHere pages. We configured this extension by keeping the defaults, disallowing the `info` action, but allowing `history` . **The default of disallowing `history` is at odds with CC-BY-SA**, where page history is how attribution is usually provided.
 
