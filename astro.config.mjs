@@ -17,4 +17,5 @@ export default defineConfig({
     // the production build is fully static.
     ...(process.env.NODE_ENV === "production" ? [] : [keystatic()]),
   ],
+  output: 'static',
 });
