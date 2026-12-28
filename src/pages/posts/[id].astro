@@ -16,7 +16,7 @@ const published = post.data.published.toLocaleDateString('en-US', {
 });
 ---
 
-<Layout title={`${post.data.title} — Yeti Wikis`}>
+<Layout title={`${post.data.title} — Yeti Wikis`} description={post.data.description}>
   <main id="content" class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered">

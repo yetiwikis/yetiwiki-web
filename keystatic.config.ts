@@ -59,6 +59,9 @@ export default config({
           defaultValue: { kind: 'now' },
           validation: { isRequired: true },
         }),
+        description: fields.text({
+          label: 'OpenGraph description',
+        }),
         keywords: fields.array(
           fields.text({
             label: 'Keyword',

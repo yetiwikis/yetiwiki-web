@@ -21,6 +21,7 @@ const posts = defineCollection({
     author: z.string().default('Winter'),
     published: z.coerce.date(),
     keywords: z.array(z.string()).default([]),
+    description: z.string(),
   }),
 });
 
