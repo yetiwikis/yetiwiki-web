@@ -12,10 +12,9 @@ export default defineConfig({
     sitemap(),
     react(),
     markdoc(),
-    // Keystatic injects on-demand routes for its admin UI/API, which
-    // requires a server adapter. Only enable it during `astro dev`;
-    // the production build is fully static.
-    ...(process.env.NODE_ENV === "production" ? [] : [keystatic()]),
+
+    // Keystatic only runs during local development.
+    ...(process.env.NODE_ENV === "development" ? [keystatic()] : []),
   ],
   output: 'static',
 });
